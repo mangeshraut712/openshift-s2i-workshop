@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local environment secrets: keep real values out of git.
+.env
+.env.*
+!.env.example
+
+# OpenShift downloads (`oc extract` / tokens); never commit these.
+*.kubeconfig
+kubeconfig*
+*-token.txt
+*.pem

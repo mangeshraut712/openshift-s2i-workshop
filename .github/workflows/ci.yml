@@ -1,0 +1,79 @@
+# Verifies that index.php renders as HTML inside a PHP container, the same way
+# the OpenShift PHP Source-to-Image builder serves it.
+#
+# This is NOT the S2I build itself (that needs an OpenShift cluster); it is the
+# fast local guard that catches a broken page before you push to a live demo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render index.php
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate .s2i/environment format
+        run: |
+          # The builder parses this as KEY=VALUE lines. A stray space around "="
+          # or a bare word silently becomes the wrong variable name.
+          status=0
+          while IFS= read -r line || [ -n "$line" ]; do
+            case "$line" in ''|'#'*) continue ;; esac
+            if ! [[ "$line" =~ ^[A-Z_][A-Z0-9_]*= ]]; then
+              echo "::error file=.s2i/environment::not a KEY=VALUE line: $line"
+              status=1
+            fi
+          done < .s2i/environment
+          exit $status
+
+      - name: Start the app in a PHP container
+        run: |
+          docker run -d --name app -p 127.0.0.1:8080:80 -v "$PWD":/var/www/html:ro php:8.3-apache
+
+      - name: Wait until the page returns HTTP 200
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/ || true)
+            [ "$code" = "200" ] && { echo "ready after ${i} tries"; exit 0; }
+            sleep 2
+          done
+          # Reach here and the test is INVALID, not a fail of the app: say so, and
+          # show the container's own logs so the cause is in the job output.
+          echo "::error::app never answered HTTP 200 (last code: $code). Container logs follow."
+          docker logs app
+          exit 1
+
+      - name: Assert the rendered page
+        run: |
+          body=$(curl -sf -m 5 http://127.0.0.1:8080/)
+          fail=0
+          check() { # check <label> <grep pattern>
+            if grep -qE -- "$2" <<<"$body"; then echo "PASS  $1"; else echo "FAIL  $1"; fail=1; fi
+          }
+          check "page has an html title"      '<title>OpenShift workshop</title>'
+          check "author line is present"      'Prepared by Mangesh Raut for GDG Pune'
+          check "list item Laptop"            '<li>Laptop</li>'
+          check "list item Notebook"          '<li>Notebook</li>'
+          check "list item Charger"           '<li>Charger</li>'
+          check "list item USB adapter"       '<li>USB adapter</li>'
+          # The two checks below are inverted: each pattern must NOT match.
+          if grep -qE '<\?php|<\?=' <<<"$body"; then
+            echo "FAIL  a raw PHP tag leaked into the page"; fail=1
+          else echo "PASS  no raw PHP tag leaked"; fi
+          if grep -qiE '<b>(warning|notice|fatal|deprecated)</b>' <<<"$body"; then
+            echo "FAIL  PHP error text is visible on the page"; fail=1
+          else echo "PASS  no PHP error text"; fi
+          exit $fail
+
+      - name: Stop the app
+        if: always()
+        run: docker rm -f app
