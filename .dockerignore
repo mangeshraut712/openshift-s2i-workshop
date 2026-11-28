@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+.DS_Store
+*.md
+LICENSE
+kubeconfig*
+*-token.txt
+*.pem

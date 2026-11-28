@@ -1,0 +1,9 @@
+# Read by the Red Hat PHP Source-to-Image builder image during `s2i build`.
+# Each KEY=VALUE becomes an environment variable inside the assembled image.
+# Reference: https://github.com/sclorg/s2i-php-container (8.3/README.md)
+#
+# Show all errors except notices while the workshop app has no production traffic.
+ERROR_REPORTING=E_ALL & ~E_NOTICE
+DISPLAY_ERRORS=ON
+# Keep OPcache honest during a live demo so an edit shows up on the next request.
+OPCACHE_REVALIDATE_FREQ=0
