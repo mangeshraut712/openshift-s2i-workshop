@@ -52,9 +52,11 @@ Pin the version anyway, so a demo does not change when the default image moves:
 oc new-app php:8.3~https://github.com/mangeshraut712/openshift-s2i-workshop.git
 ```
 
-`oc new-app` creates three things: a `BuildConfig` (how to build), a
-`DeploymentConfig` (how to run), and a `Service` (how to reach it). Watch the
-build:
+With the OpenShift 4.20 CLI, this source build generates a `BuildConfig` and
+`ImageStream` resources for the build, a Kubernetes `Deployment` to run
+the app, and a `Service` for the builder's exposed port. The legacy
+`DeploymentConfig` is only requested with `--as-deployment-config`.
+Watch the build:
 
 ```sh
 oc get builds
