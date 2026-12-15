@@ -69,7 +69,8 @@ jobs:
           if grep -qE '<\?php|<\?=' <<<"$body"; then
             echo "FAIL  a raw PHP tag leaked into the page"; fail=1
           else echo "PASS  no raw PHP tag leaked"; fi
-          if grep -qiE '<b>(warning|notice|fatal|deprecated)</b>' <<<"$body"; then
+          # Match complete HTML labels such as Fatal error and Parse error.
+          if grep -qiE '<b>(warning|notice|deprecated|(recoverable )?fatal error|parse error)</b>' <<<"$body"; then
             echo "FAIL  PHP error text is visible on the page"; fail=1
           else echo "PASS  no PHP error text"; fi
           exit $fail
