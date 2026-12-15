@@ -110,8 +110,15 @@ or `docker`:
 s2i build https://github.com/mangeshraut712/openshift-s2i-workshop.git \
   registry.redhat.io/rhel9/php-83 openshift-s2i-workshop
 podman run -p 8080:8080 openshift-s2i-workshop
-curl localhost:8080
 ```
+
+Leave Podman running in that terminal. In a second terminal, check the page:
+
+```sh
+curl --fail http://localhost:8080/
+```
+
+Press **Ctrl+C** in the first terminal to stop the container.
 
 `registry.redhat.io` requires a `podman login` with your Red Hat account. The
 CentOS Stream equivalent, `quay.io/sclorg/php-83-c9s`, needs no login.
