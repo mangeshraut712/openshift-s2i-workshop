@@ -30,3 +30,15 @@ jobs:
       - uses: github/codeql-action/analyze@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2
         with:
           category: /language:${{ matrix.language }}
+  php-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install semgrep==1.189.0
+      - run: semgrep scan --config p/php --metrics off --disable-version-check --error
