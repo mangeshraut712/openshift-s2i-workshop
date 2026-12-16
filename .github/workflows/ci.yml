@@ -35,6 +35,12 @@ jobs:
           done < .s2i/environment
           exit $status
 
+      - name: Use isolated anonymous Docker configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/workshop-docker"
+          printf '%s\n' '{"auths":{}}' > "$RUNNER_TEMP/workshop-docker/config.json"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/workshop-docker" >> "$GITHUB_ENV"
+
       - name: Start the app in a PHP container
         run: |
           docker run -d --name app -p 127.0.0.1:8080:80 -v "$PWD":/var/www/html:ro php:8.3-apache
