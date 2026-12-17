@@ -1,6 +1,6 @@
 # OpenShift S2I Workshop
 
-[Open OpenShift S2I Workshop](https://mangeshraut712.github.io/openshift-s2i-workshop/)
+[Follow the workshop](https://mangeshraut712.github.io/openshift-s2i-workshop/)
 
 A deliberately tiny PHP page used to show how Red Hat OpenShift builds and runs
 code with **Source-to-Image (S2I)** — no Dockerfile required.
@@ -8,6 +8,10 @@ code with **Source-to-Image (S2I)** — no Dockerfile required.
 The app is one file, [`index.php`](index.php). It renders a supply list for the
 GDG Pune OpenShift workshop. That is the point: the smaller the app, the easier
 it is to see what the platform is doing to it.
+
+Compare the four items on the checklist with the PHP loop. The guide displays commands for your own cluster and never executes them.
+
+[PHP example](index.php) · [Workshop page](docs/index.html) · [Checklist logic](docs/site.js)
 
 ## What S2I does
 
