@@ -1,5 +1,7 @@
 # OpenShift S2I Workshop
 
+[Open OpenShift S2I Workshop](https://mangeshraut712.github.io/openshift-s2i-workshop/)
+
 A deliberately tiny PHP page used to show how Red Hat OpenShift builds and runs
 code with **Source-to-Image (S2I)** — no Dockerfile required.
 

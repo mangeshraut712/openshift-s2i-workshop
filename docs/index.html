@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenShift S2I Workshop · GDG Pune</title>
+    <link rel="stylesheet" href="./site.css" />
+    <script defer src="./site.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>GDG PUNE &nbsp; / &nbsp; WORKSHOP</b
+        ><a
+          href="https://github.com/mangeshraut712/openshift-s2i-workshop/blob/main/index.php"
+          >View index.php ↗</a
+        >
+      </header>
+      <section>
+        <div>
+          <small>OPENSHIFT &nbsp; • &nbsp; PHP 8.3</small>
+          <h1>Source<br />to Image<span>.</span></h1>
+          <p>
+            Turn a single PHP file into a running container. Step through the
+            build, then try the commands on your own OpenShift cluster.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 480 382"
+          role="img"
+          aria-label="Exploded diagram of PHP source, builder and container layers"
+        >
+          <g stroke="#211f1d" stroke-width="3">
+            <g transform="translate(0 162)">
+              <path
+                d="M36 95L232 12 438 95V122L232 209 36 122Z"
+                fill="#b9301e"
+              />
+              <path d="M36 95L232 12 438 95 232 182Z" fill="#ef462a" />
+              <path d="M232 182V209" />
+              <text
+                x="285"
+                y="142"
+                transform="rotate(-22 285 142)"
+                fill="white"
+                font-size="24"
+                font-weight="900"
+                text-anchor="middle"
+                stroke="none"
+              >
+                IMAGE
+              </text>
+            </g>
+            <g transform="translate(0 87)">
+              <path
+                d="M36 95L232 12 438 95V122L232 209 36 122Z"
+                fill="#e49d23"
+              />
+              <path d="M36 95L232 12 438 95 232 182Z" fill="#f7b932" />
+              <path d="M232 182V209" />
+              <text
+                x="285"
+                y="142"
+                transform="rotate(-22 285 142)"
+                fill="#211f1d"
+                font-size="24"
+                font-weight="900"
+                text-anchor="middle"
+                stroke="none"
+              >
+                PHP 8.3
+              </text>
+            </g>
+            <g transform="translate(0 8)">
+              <path
+                d="M36 95L232 12 438 95V122L232 209 36 122Z"
+                fill="#eee9dc"
+              />
+              <path d="M36 95L232 12 438 95 232 182Z" fill="#fffdf7" />
+              <path d="M232 182V209" />
+              <text
+                x="237"
+                y="111"
+                transform="rotate(-22 237 100)"
+                fill="#211f1d"
+                font-size="36"
+                font-weight="900"
+                text-anchor="middle"
+                stroke="none"
+              >
+                index.php
+              </text>
+            </g>
+          </g>
+        </svg>
+      </section>
+      <nav aria-label="Workshop steps">
+        <button>01 Prepare</button><button>02 Build</button
+        ><button>03 Inspect</button><button>04 Expose</button>
+      </nav>
+      <article aria-live="polite">
+        <div>
+          <h2></h2>
+          <p id="intro"></p>
+        </div>
+        <div id="step"></div>
+      </article>
+      <footer>
+        Workshop guide by Mangesh Raut<a
+          href="https://github.com/mangeshraut712/openshift-s2i-workshop"
+          >Full setup and cleanup instructions ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
