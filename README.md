@@ -172,3 +172,5 @@ index.php              the whole application
 - [sclorg/s2i-php-container](https://github.com/sclorg/s2i-php-container) — the builder image this repo targets
 - [openshift/source-to-image](https://github.com/openshift/source-to-image) — the S2I tool itself
 - [Creating applications (OpenShift docs)](https://docs.redhat.com/en/documentation/openshift_container_platform/4.9/html/building_applications/creating-applications)
+
+[Repository guide](REPOSITORY_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
