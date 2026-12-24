@@ -18,18 +18,20 @@ jobs:
   render:
     name: Render index.php
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - name: Validate .s2i/environment format
         run: |
-          # The builder parses this as KEY=VALUE lines. A stray space around "="
-          # or a bare word silently becomes the wrong variable name.
+          # S2I trims whitespace around names. Keep the workshop's uppercase key convention.
           status=0
+          number=0
           while IFS= read -r line || [ -n "$line" ]; do
-            case "$line" in ''|'#'*) continue ;; esac
-            if ! [[ "$line" =~ ^[A-Z_][A-Z0-9_]*= ]]; then
-              echo "::error file=.s2i/environment::not a KEY=VALUE line: $line"
+            number=$((number + 1))
+            if [[ "$line" =~ ^[[:space:]]*(#|$) ]]; then continue; fi
+            if ! [[ "$line" =~ ^[[:space:]]*[A-Z_][A-Z0-9_]*[[:space:]]*= ]]; then
+              echo "::error file=.s2i/environment,line=$number::Expected KEY=VALUE"
               status=1
             fi
           done < .s2i/environment
