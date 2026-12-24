@@ -113,26 +113,25 @@ The full list is in the builder README linked above.
 
 ## Build the image locally (no cluster)
 
-`s2i` can produce the same image on your own machine. You need
-[`s2i`](https://github.com/openshift/source-to-image#installation) and `podman`
-or `docker`:
+Install [`s2i`](https://github.com/openshift/source-to-image#installation)
+and start Docker. Use the same Docker daemon for both commands so the run step
+can find the image that S2I builds. This example uses the public CentOS Stream
+builder. For the Red Hat builder, run `docker login registry.redhat.io` first
+and substitute `registry.redhat.io/rhel9/php-83` for the builder below.
 
 ```sh
 s2i build https://github.com/mangeshraut712/openshift-s2i-workshop.git \
-  registry.redhat.io/rhel9/php-83 openshift-s2i-workshop
-podman run -p 8080:8080 openshift-s2i-workshop
+  quay.io/sclorg/php-83-c9s openshift-s2i-workshop
+docker run --rm -p 127.0.0.1:8080:8080 openshift-s2i-workshop
 ```
 
-Leave Podman running in that terminal. In a second terminal, check the page:
+Leave the container running in that terminal. In a second terminal, check the page:
 
 ```sh
-curl --fail http://localhost:8080/
+curl --fail http://127.0.0.1:8080/
 ```
 
 Press **Ctrl+C** in the first terminal to stop the container.
-
-`registry.redhat.io` requires a `podman login` with your Red Hat account. The
-CentOS Stream equivalent, `quay.io/sclorg/php-83-c9s`, needs no login.
 
 ## What is verified, and what is not
 
@@ -159,6 +158,11 @@ Being precise about this matters more than a green badge:
 
 ```
 index.php              the whole application
+docs/                  static workshop guide
+.dockerignore          local build exclusions
+.gitignore             Git exclusions
+README.md              workshop instructions
+LICENSE                application license
 .s2i/environment       build-time variables read by the S2I builder
 .github/workflows/     CI: render the page in a PHP container
 ```
