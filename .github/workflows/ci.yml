@@ -28,6 +28,7 @@ jobs:
           status=0
           number=0
           while IFS= read -r line || [ -n "$line" ]; do
+            # Count blank lines and comments so annotations point to the original file line.
             number=$((number + 1))
             if [[ "$line" =~ ^[[:space:]]*(#|$) ]]; then continue; fi
             if ! [[ "$line" =~ ^[[:space:]]*[A-Z_][A-Z0-9_]*[[:space:]]*= ]]; then
