@@ -60,7 +60,7 @@ oc new-app php:8.3~https://github.com/mangeshraut712/openshift-s2i-workshop.git
 
 With the OpenShift 4.20 CLI, this source build generates a `BuildConfig` and
 `ImageStream` resources for the build, a Kubernetes `Deployment` to run
-the app, and a `Service` for the builder's exposed port. The legacy
+the app, and a `Service` for the application pods' exposed port. The legacy
 `DeploymentConfig` is only requested with `--as-deployment-config`.
 Watch the build:
 
